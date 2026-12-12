@@ -36,6 +36,7 @@ jobs:
       - name: Montar as páginas a partir do lara-unb/.github
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          LARA_LEITURA_TOKEN: ${{ secrets.LARA_LEITURA_TOKEN }}
         run: python fonte/ferramentas/montar_site.py ${{ github.repository_owner }}
       - name: Gerar o HTML
         run: mkdocs build --strict -f fonte/site/mkdocs.yml
